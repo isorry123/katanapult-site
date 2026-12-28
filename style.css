@@ -21,7 +21,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 #toy { position: absolute; inset: 0; }
 #toy canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .title { position: absolute; left: var(--edge); top: clamp(24px, 5vh, 56px); width: min(58vw, 880px); pointer-events: none; }
-.title h1 img { width: 100%; }
+.title h1 img { width: min(100%, 42vw, 68vh); }
+@media (max-height: 700px) and (min-width: 761px) { .title h1 img { width: min(100%, 80vh); } }
 .title > p { margin-top: clamp(12px, 2vh, 22px); font: 400 clamp(17px, 1.6vw, 24px)/1.3 var(--sign); }
 .title nav { margin-top: clamp(18px, 4vh, 44px); display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .title nav > * { pointer-events: auto; font: 400 clamp(22px, 2.1vw, 32px)/1.2 var(--sign); text-decoration: none; padding: 5px 14px 5px 0; }
@@ -119,7 +120,7 @@ footer { background: var(--ink); color: var(--paper); } footer .btn { border-col
 @media (max-width: 760px) { .others { grid-template-columns: 1fr; gap: 20px; } .others div + .pic { margin-top: 28px; } .others .more { margin-top: 20px; } }
 
 @media (max-width: 760px) {
-  .title { left: 18px; right: 18px; width: auto; top: 20px; } .title > p { margin-top: 10px; }
+  .title { left: 18px; right: 18px; width: auto; top: 16px; } .title h1 img { width: min(100%, 440px); } .title > p { margin-top: 10px; }
   .title nav { flex-flow: row wrap; gap: 2px 20px; margin-top: 10px; } .title nav > * { font-size: 18px; padding: 6px 0; } .title .soon { font-size: 15px; margin-top: 4px; }
   .title nav > :hover { background: none; box-shadow: none; color: inherit; }
   .score { right: 14px; top: auto; bottom: 18px; flex-direction: column; } .score div { width: 106px; padding: 4px 11px 6px; } .score div + div { border-left: 0; border-top: 4px solid var(--ink); } .score dd { font-size: 21px; } .score dt { font-size: 14px; }

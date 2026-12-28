@@ -54,6 +54,17 @@ try {
   addEventListener('keydown', (e) => { const k = keys['123'.indexOf(e.key)]; if (k && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && scrollY < innerHeight * 0.7) press(k); });
 } catch (problem) { console.warn(problem); $('.play').classList.add('picture'); }
 
+// ---------- the trailer comes from YouTube, and nothing of it is loaded before the click; without this it's a plain link ----------
+const trailer = $('.trailer a');
+trailer.addEventListener('click', (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/0Faa2idfxcg?autoplay=1&rel=0&playsinline=1'; f.title = 'Katanapult trailer';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+  trailer.replaceWith(f); f.focus();
+});
+
 // ---------- films only run while somebody can see them, and not at all for people who asked for less motion ----------
 const films = all('.reel video');
 if (calm) films.forEach((v) => { v.controls = true; });

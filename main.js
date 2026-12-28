@@ -46,10 +46,9 @@ try {
   if (location.hostname === 'localhost') window.toy = toy;
   $('.score').hidden = $('.belt').hidden = false; showBest();
   if (matchMedia('(pointer: coarse)').matches) $('#hint').textContent = 'Tap the road to put down a trap';
-  const keys = all('[data-trap]'); let chosen = 'spring';
+  const keys = all('[data-trap]');
   const press = (key) => {
-    const kind = key.dataset.trap; if (kind === chosen) toy.auto(kind); else toy.choose(kind);
-    chosen = kind; keys.forEach((k) => k.setAttribute('aria-pressed', k === key));
+    toy.swap(key.dataset.trap); keys.forEach((k) => k.setAttribute('aria-pressed', k === key));
   };
   keys.forEach((k) => k.addEventListener('click', () => press(k)));
   addEventListener('keydown', (e) => { const k = keys['123'.indexOf(e.key)]; if (k && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && scrollY < innerHeight * 0.7) press(k); });

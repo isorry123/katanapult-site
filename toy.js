@@ -155,8 +155,8 @@ export function createToy(box, on) {
     head: many([rod(.065, .075, .16, 0xffffff, 0, -.16, 0), ball(.168, 0xffffff, .95, 1.12, .98), ball(.042, 0xffffff, .9, .8, 1.1, 0, -.02, .175), ball(.036, 0xffffff, .6, 1, .9, -.165, -.01, 0), ball(.036, 0xffffff, .6, 1, .9, .165, -.01, 0), ball(.18, hairs, 1, .74, 1.02, 0, .085, -.03), ball(.1, hairs, 1.35, .72, 1.2, 0, .175, .06), block(.3, .078, .05, INK, 0, .035, .15), block(.1, .022, .03, 0x5a2a22, 0, -.095, .155)], MEN),
     helmet: many([ball(.2, YELLOW, 1, .8, 1.06, 0, .1, 0), rod(.215, .22, .03, YELLOW, 0, .055, .015), block(.05, .05, .36, 0xe0a010, 0, .245, 0)], MEN),
     band: many([rod(.176, .176, .055, PAPER, 0, .09, 0), block(.12, .05, .04, PAPER, .05, .09, -.19, 0, 0, .5)], MEN, .01),
-    uarm: many([ball(.105, 0xffffff, 1, 1, 1, 0, -.01, 0), rod(.095, .105, .2, 0xffffff, 0, -.13, 0)], MEN), larm: many([rod(.058, .058, .12, 0xffffff, 0, .02, 0), rod(.056, .045, .26, 0xffffff, 0, -.14, 0), ball(.066, 0xffffff, .85, 1.1, .8, 0, -.3, 0)], MEN),
-    uleg: many([rod(.115, .09, .44, 0xffffff, 0, -.2, 0)], MEN), lleg: many([ball(.088, 0xffffff, 1, 1, 1), rod(.088, .075, .36, 0xffffff, 0, -.19, 0)], MEN), shoe: many([block(.125, .095, .29, 0x2a2733, 0, -.4, .055), block(.13, .03, .3, PAPER, 0, -.445, .055)], MEN),
+    uarm: many([ball(.105, 0xffffff, 1, 1, 1, 0, -.01, 0), rod(.095, .105, .2, 0xffffff, 0, -.13, 0)], MEN * 2), larm: many([rod(.058, .058, .12, 0xffffff, 0, .02, 0), rod(.056, .045, .26, 0xffffff, 0, -.14, 0), ball(.066, 0xffffff, .85, 1.1, .8, 0, -.3, 0)], MEN * 2),
+    uleg: many([rod(.115, .09, .44, 0xffffff, 0, -.2, 0)], MEN * 2), lleg: many([ball(.088, 0xffffff, 1, 1, 1), rod(.088, .075, .36, 0xffffff, 0, -.19, 0)], MEN * 2), shoe: many([block(.125, .095, .29, 0x2a2733, 0, -.4, .055), block(.13, .03, .3, PAPER, 0, -.445, .055)], MEN * 2),
     rake: many([rod(.022, .022, 1.5, 0xc79a4e, 0, .1, 0), ...[-3, -2, -1, 0, 1, 2, 3].map((i) => block(.022, .46, .015, 0xd9b25e, i * .055, .98, 0, 0, 0, -i * .13)), block(.36, .025, .03, RED, 0, .98, 0)], MEN, .009),
   };
   const men = Array.from({ length: MEN }, (_, i) => ({ i, p: new Float32Array(39), o: new Float32Array(39), state: 'gone', t: 0, shirt: i % 4, skin: i % 3, hat: i % 4 === 3 ? 1 : i % 4 === 1 ? 2 : 0, rakeP: V(), rakeV: V(), rakeQ: new THREE.Quaternion(), rakeS: V(), helP: V(), helV: V(), helS: V(), helQ: new THREE.Quaternion(), hits: 0, from: V(), seen: 0 }));
@@ -232,16 +232,18 @@ export function createToy(box, on) {
     bomb() { const g = new THREE.Group(), b = solid([ball(.36, 0x35384e, 1, 1, 1, 0, .37, 0), rod(.11, .13, .1, 0x8b90a3, 0, .75, 0), bar(V(0, .78, 0), V(.05, .92, 0), .035, 0xe8d5a8), bar(V(.05, .92, 0), V(.13, .99, 0), .035, 0xe8d5a8), ball(.075, 0x5d6280, 1.5, .8, .5, -.14, .53, .27)], .024); g.add(b); const sp = solid([ball(.07, YELLOW, 1, 1, 1)], .014); sp.position.set(.14, 1.01, 0); g.add(sp); g.move = (t, now) => { const lit = t < 1; b.scale.setScalar(lit ? 1 + Math.sin(t * 40) * .06 + t * .3 : 1); sp.scale.setScalar(lit ? 1.6 + Math.sin(now * 60) * .7 : .75 + Math.sin(now * 7) * .2); }; return g; },
   };
   const TALL = { spring: .5, glove: 1.4, bomb: 1 }, traps = []; let kind = 'spring';
+  let asked = 0, back = -1; // back: when the bomb that went off is replaced
   function put(what, x, z, turn = 0) {
-    x = clamp(x, -5, 5); z = clamp(z, -15.5, 2.6); const near = traps.find((t) => Math.hypot(t.x - x, t.z - z) < .85); if (near) drop(near); while (traps.length >= 4) drop(traps[0]);
-    const g = make[what](); g.position.set(x, 0, z); g.rotation.y = turn; g.move(9, 0); scene.add(g); traps.push({ what, x, z, turn, g, t: 9, born: 0, armed: .12 }); on.sound('put', .7); burst('dust', V(x, .1, z), 4, 1.4, .8); on.put(what, traps.length);
+    x = clamp(x, -5, 5); z = clamp(z, -15.5, 2.6); while (traps.length) drop(traps[0]); // one at a time: a new one takes the old one's place
+    const g = make[what](); g.position.set(x, 0, z); g.rotation.y = turn; g.move(9, 0); scene.add(g); traps.push({ what, x, z, turn, g, t: 9, born: 0, armed: .12 }); on.sound('put', .7); burst('dust', V(x, .1, z), 4, 1.4, .8); back = -1; Object.assign(spotNow, { x, z, turn });
   }
+  const HOME = { x: 0, z: -4.6, turn: Math.PI }, spotNow = { ...HOME };
   function drop(t) { const i = traps.indexOf(t); if (i >= 0) traps.splice(i, 1); scene.remove(t.g); t.g.traverse((o) => { if (o.isMesh) o.geometry.dispose(); }); }
   const boost = (m) => 1 + Math.min(4, m.state === 'fly' ? m.hits : 0) * .2;
   function check(t, dt, now) {
     t.t += dt; t.born += dt; t.armed -= dt; t.g.move(t.t, now); const pop = Math.min(1, t.born / .16); t.g.scale.setScalar(pop * (1 + Math.sin(pop * Math.PI) * .25));
     if (t.what === 'bomb' && t.t < 1 && t.t > .42) { // off it goes
-      const at = V(t.x, .5, t.z); drop(t); on.sound('blast', 1); shake = still ? 0 : .42; burst('dust', at, 16, 6, 4); burst('star', at, 8, 6, 7); flash.position.copy(at); flashT = 0;
+      const at = V(t.x, .5, t.z); drop(t); back = 1.4; on.sound('blast', 1); shake = still ? 0 : .42; burst('dust', at, 16, 6, 4); burst('star', at, 8, 6, 7); flash.position.copy(at); flashT = 0;
       for (const m of men) if (m.state === 'walk' || m.state === 'fly') { const c = mid(m), d = c.distanceTo(at); if (d > 3.6) continue; const k = 1.15 - d / 6, b = boost(m), a = Math.atan2(c.x - at.x, c.z - at.z - .5); launch(m, V(Math.sin(a) * 11 * k * b, 11.5 * k * b, Math.cos(a) * 11 * k * b), spinOf(V(Math.sin(a), 0, Math.cos(a)), 1.5), 'bomb'); }
       if (Math.hypot(tree.position.x - t.x, tree.position.z - t.z) < 4.2) fell(); return;
     }
@@ -315,6 +317,7 @@ export function createToy(box, on) {
       } else if (m.state === 'lie' && m.t > 1.66) { burst('dust', mid(m, tmp).clone().setY(.3), 4, 1.2, 1.4); m.state = 'gone'; if (guest === m) guest = null; m.held = false; }
     }
     left += dt; let guard = 0; while (left > STEP && guard++ < 8) { left -= STEP; for (const m of men) if (m.state === 'fly' || m.state === 'lie' || m.state === 'carried') tick(m); } if (guard >= 8) left = 0;
+    if (back > 0 && (back -= dt) <= 0) put(kind, spotNow.x, spotNow.z, spotNow.turn);
     for (const t of [...traps]) check(t, dt, now);
     if (birdT >= 0) { birdT += dt; const k = birdT < 1.7 ? smooth(birdT / 1.7) * .4 : .4 + Math.min(1, (birdT - 1.7) / 4.6) ** 1.35 * .6; birdWay.getPointAt(Math.min(1, k), bird.position); birdWay.getTangentAt(Math.min(1, k), tv); bird.lookAt(tmp.copy(bird.position).add(tv)); if (birdT > 1.68 && guest && guest.state === 'fly') { guest.state = 'carried'; guest.t = 0; star = guest; on.sound('flap', 1); burst('dust', NEST, 5, 2, 2); } if (birdT > 6.3) { if (guest) { rest(guest, flew(guest), 'bird'); guest.state = 'gone'; guest.held = false; } guest = null; birdT = -1; bird.visible = false; } }
     if (treeT >= 0) { treeT += dt; const a = Math.min(1.5, treeT * treeT * 1.5); if (treeT < 4) { tree.rotation.set(0, 0, treeHit ? -1.5 + Math.abs(Math.sin((treeT - 1) * 11)) * .1 * Math.exp(-(treeT - 1) * 5) : -a); tree.scale.setScalar(1); } if (!treeHit && a >= 1.5) { treeHit = true; on.sound('blast', .5); on.sound('wood', 1); shake = still ? 0 : .35; for (let i = 0; i < 6; i++) burst('dust', V(-5 + i * 1.5, .2, -14.6), 3, 2, 2); for (const m of men) if (m.state === 'walk' && Math.abs(m.z + 14.6) < 1.8) launch(m, V(rand(-3, 3), rand(8, 11), m.z < -14.6 ? -6 : 6), V(rand(-8, 8), 2, rand(-8, 8)), 'tree'); } if (treeT > 4) { const k = smooth((treeT - 4) / .7); tree.rotation.z = 0; tree.scale.setScalar(Math.max(.01, k)); if (k === 1) { treeT = -1; treeWall.h = 8; } } }
@@ -348,16 +351,15 @@ export function createToy(box, on) {
   function preview(x, z, turn) { for (const k in glass) glass[k].visible = false; if (x === undefined) return; const g = glass[kind]; g.visible = true; g.position.set(clamp(x, -5, 5), 0, clamp(z, -15.5, 2.6)); g.rotation.y = turn; }
   canvas.addEventListener('pointerdown', (e) => { if (e.button) return; const s = find(e); if (!s) return; down = { x: s.x, z: s.z, turn: Math.PI, cx: e.clientX, cy: e.clientY }; preview(s.x, s.z, Math.PI); if (e.pointerType === 'mouse') canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !still) { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = Math.min(1, e.clientY / innerHeight * 2 - 1); } const s = find(e); if (!down) { canvas.style.cursor = s ? 'none' : 'default'; preview(...(s && e.pointerType === 'mouse' ? [s.x, s.z, Math.PI] : [])); return; } if (Math.hypot(e.clientX - down.cx, e.clientY - down.cy) > 16 && s) down.turn = Math.atan2(s.x - down.x, s.z - down.z); preview(down.x, down.z, down.turn); });
-  canvas.addEventListener('pointerup', () => { if (!down) return; put(kind, down.x, down.z, down.turn); down = null; preview(); wake(); });
+  canvas.addEventListener('pointerup', () => { if (!down) return; asked++; put(kind, down.x, down.z, down.turn); on.put(); down = null; preview(); wake(); });
   canvas.addEventListener('pointercancel', () => { down = null; preview(); }); canvas.addEventListener('pointerleave', () => { if (!down) preview(); });
 
   new ResizeObserver(resize).observe(box); resize();
   let last = 0, running = false, onPage = true, slow = 0, mayRun = !still;
   const loop = (t) => { if (!running) return; const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; draw(dt); slow += dt > .026 ? 1 : -.5; if (slow < 0) slow = 0; if (slow > 70) { slow = 0; if (ratio > 1) { ratio = Math.max(1, ratio - .4); renderer.setPixelRatio(ratio); resize(); } else if (sun.shadow.mapSize.x > 1024) { sun.shadow.mapSize.setScalar(1024); sun.shadow.map?.dispose(); sun.shadow.map = null; } } requestAnimationFrame(loop); };
-  function wake() { if (still && traps.length > 1) mayRun = true; const go = onPage && !document.hidden && mayRun; if (go && !running) { running = true; last = performance.now(); requestAnimationFrame(loop); } else if (!go) running = false; }
+  function wake() { if (still && asked) mayRun = true; const go = onPage && !document.hidden && mayRun; if (go && !running) { running = true; last = performance.now(); requestAnimationFrame(loop); } else if (!go) running = false; }
   new IntersectionObserver(([e]) => { onPage = e.isIntersecting; wake(); }).observe(box); document.addEventListener('visibilitychange', wake);
   { const hidden = [flash, bird, ...Object.values(glass)]; for (const o of hidden) o.visible = true; renderer.compile(scene, camera); for (const o of hidden) o.visible = false; } // so that the first bang doesn't stop the picture
   put('spring', 0, -4.6, Math.PI); wake(); if (still) draw(.016);
-  const PLACES = [[0, -5.5], [-1.2, -8], [1.2, -3], [0, -10.5], [1.3, -7], [-1.3, -4.5]]; let place = 0;
-  return { choose(k) { kind = k; }, auto(k) { kind = k; const [x, z] = PLACES[place++ % PLACES.length]; put(k, x, z, Math.PI); wake(); }, put, step(s) { for (let i = 0; i < s * 60; i++) draw(1 / 60); }, info: renderer.info, men, traps, set best(v) { best = v; }, get ratio() { return ratio; }, stop() { mayRun = false; running = false; }, launch, V };
+  return { swap(k) { kind = k; asked++; put(k, spotNow.x, spotNow.z, spotNow.turn); wake(); }, put, step(s) { for (let i = 0; i < s * 60; i++) draw(1 / 60); }, info: renderer.info, men, traps, set best(v) { best = v; }, get ratio() { return ratio; }, stop() { mayRun = false; running = false; }, launch, V };
 }

@@ -29,7 +29,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .title nav > :hover, .title nav > :focus-visible { background: var(--red); color: var(--paper); box-shadow: -14px 0 0 var(--red); }
 .title .soon { font: 700 17px/1.4 "Zen Kaku Gothic New", sans-serif; }
 .score { position: absolute; right: var(--edge); top: clamp(24px, 5vh, 56px); background: var(--paper); border: 4px solid var(--ink); display: flex; pointer-events: none; }
-.score div { padding: 8px 18px 10px; width: 134px; } .score div + div { border-left: 4px solid var(--ink); }
+.score div { padding: 8px 18px 10px; width: 146px; white-space: nowrap; } .score div + div { border-left: 4px solid var(--ink); }
 .score dt { font-weight: 700; font-size: 15px; line-height: 1.3; } .score dd { font: 400 27px/1.1 var(--sign); font-variant-numeric: tabular-nums; }
 .score .new { animation: news 1.4s; } @keyframes news { 0%, 70% { color: var(--red); } }
 .belt { position: absolute; left: 50%; bottom: clamp(16px, 3.4vh, 36px); transform: translateX(-50%); display: grid; justify-items: center; gap: 12px; pointer-events: none; }
@@ -113,7 +113,7 @@ footer { background: var(--ink); color: var(--paper); } footer .btn { border-col
   .title { left: 18px; right: 18px; width: auto; top: 20px; } .title > p { margin-top: 10px; }
   .title nav { flex-flow: row wrap; gap: 2px 20px; margin-top: 10px; } .title nav > * { font-size: 18px; padding: 6px 0; } .title .soon { font-size: 15px; margin-top: 4px; }
   .title nav > :hover { background: none; box-shadow: none; color: inherit; }
-  .score { right: 14px; top: auto; bottom: 18px; flex-direction: column; } .score div { width: 98px; padding: 4px 11px 6px; } .score div + div { border-left: 0; border-top: 4px solid var(--ink); } .score dd { font-size: 21px; } .score dt { font-size: 14px; }
+  .score { right: 14px; top: auto; bottom: 18px; flex-direction: column; } .score div { width: 106px; padding: 4px 11px 6px; } .score div + div { border-left: 0; border-top: 4px solid var(--ink); } .score dd { font-size: 21px; } .score dt { font-size: 14px; }
   .belt { left: 14px; transform: none; bottom: 18px; justify-items: start; } .belt button { width: 70px; height: 70px; } .belt > div { gap: 7px; }
   .stops article > * { padding-inline: 18px; width: calc(100vw - 92px); } .rail { right: 18px; }
 }

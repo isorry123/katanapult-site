@@ -7,5 +7,6 @@ The page of **Katanapult**. A plain website without a build step: GitHub Pages s
 - `sound/` has the game's own noises. Nothing plays until a visitor turns the sound on.
 - `media/toy.webp` stands in where 3D can't run.
 - `media/` has pictures and films from the game.
+- `itch/` has the pictures that the itch.io page loads. They keep their names, or they go missing there.
 - To look at it here: `python -m http.server 8766` in this folder, then http://localhost:8766.
 - Visits are counted at https://katanapult.goatcounter.com, and so are clicks on the itch.io button.

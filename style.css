@@ -83,6 +83,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .stops article > * { line-height: 1.5; }
 .stops article > :first-child { padding-top: 18px; } .stops article > :last-child { padding-bottom: 20px; padding-top: 8px; }
 .stops h2 { font-size: clamp(28px, 3vw, 40px); } .stops h3 { font-size: clamp(25px, 2.5vw, 34px); } .stops .at { font-weight: 700; font-size: 16px; }
+/* On a phone held upright the films would lose most of what happens in them, so there they stand above the words instead of behind them. */
+@media (max-aspect-ratio: 3/4) { .stage video { inset: 9vh 0 auto; height: auto; aspect-ratio: 5 / 4; } .rail { display: none; } }
 
 /* the chest */
 .finds { display: grid; gap: 40px 72px; align-items: center; } .finds .btn { margin-top: 32px; }

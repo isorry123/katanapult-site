@@ -18,79 +18,122 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <!-- Visitor counts: GoatCounter, without cookies. It ignores localhost. -->
 <script data-goatcounter="https://katanapult.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <main>
-<section class="sky">
-  <h1><img src="media/logo.webp" width="2240" height="268" alt="Katanapult"></h1>
-  <video class="hero" src="media/hero.mp4" poster="media/hero.webp" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="People fly through the air in slow motion, over a canyon, a harbour, a forest stream and a shopping street"></video>
-  <div class="paper"><div class="intro">
-    <p class="lead">An action RPG where you bring your own traps.</p>
-    <div>
-      <p>Japan, in the 1980s. You fix things in a small village, and you charge too little. Now a big company wants to build a factory there, and work begins on Monday. You repaired their bulldozer yesterday.</p>
-      <p class="get"><a class="btn" data-itch data-goatcounter-click="demo" hidden>Play the demo on itch.io</a><span data-noitch>A demo for Windows is on its way.</span></p>
-    </div>
+<section class="play" id="top">
+  <div id="toy" role="img" aria-label="A country road in Japan. People with rakes come along it, and traps throw them into the air."></div>
+  <div class="title">
+    <h1><img src="media/logo.webp" width="2240" height="268" alt="Katanapult"></h1>
+    <p>An action RPG where you bring your own traps.</p>
+    <nav aria-label="Page">
+      <a data-itch data-goatcounter-click="demo" hidden>Play the demo</a>
+      <a href="#traps">Traps</a>
+      <a href="#road">The road</a>
+      <a href="#chest">Finds</a>
+      <button type="button" id="sound" aria-pressed="false">Sound: off</button>
+    </nav>
+    <p class="soon" data-noitch>A demo for Windows is on its way.</p>
   </div>
+  <dl class="score" hidden><div><dt>This one</dt><dd id="now">0 m</dd></div><div><dt>Longest</dt><dd id="best">0 m</dd></div></dl>
+  <div class="belt" hidden>
+    <p id="hint">Click the road to put down a trap, and drag to turn it</p>
+    <div role="group" aria-label="Traps">
+      <button type="button" data-trap="spring" aria-pressed="true"><kbd>1</kbd><img src="media/springboard.webp" width="160" height="160" alt="Floor Spring"></button>
+      <button type="button" data-trap="glove" aria-pressed="false"><kbd>2</kbd><img src="media/glove.webp" width="160" height="160" alt="Punching Glove"></button>
+      <button type="button" data-trap="bomb" aria-pressed="false"><kbd>3</kbd><img src="media/bomb.webp" width="160" height="160" alt="Bomb"></button>
+    </div>
   </div>
 </section>
 
-<section class="wrap">
-  <h2>Every trap used to be something else</h2>
-  <p class="say">You build them from what the village had lying about. You carry four, put them down where you like, and knock people into them.</p>
-  <ul class="traps">
-    <li><img src="media/springboard.webp" width="160" height="160" alt=""><h3>Floor Spring</h3><p>The back springs of the old milk truck. Sends people up.</p></li>
-    <li><img src="media/glove.webp" width="160" height="160" alt=""><h3>Punching Glove</h3><p>The barber's folding mirror arm, with a glove from the youth club. Sends them away.</p></li>
-    <li><img src="media/hookshot.webp" width="160" height="160" alt=""><h3>Hookshot</h3><p>The winch from Goro's dry well. Brings them back.</p></li>
-    <li><img src="media/bomb.webp" width="160" height="160" alt=""><h3>Bomb Bag</h3><p>What was left over from the festival, packed into fishing floats. Everybody goes.</p></li>
-    <li><img src="media/rope.webp" width="160" height="160" alt=""><h3>Rope</h3><p>The tug-of-war rope from sports day.</p></li>
-    <li><img src="media/oil.webp" width="160" height="160" alt=""><h3>Oil Jar</h3><p>Everybody's old engine oil. Keep it away from fire, or don't.</p></li>
-    <li><img src="media/drum.webp" width="160" height="160" alt=""><h3>Drum Wall</h3><p>The old festival drum, patched with a tractor tube. Whatever hits it comes back.</p></li>
-  </ul>
+<section class="wrap story">
+  <img loading="lazy" src="media/village.webp" width="1300" height="849" alt="The hero, seen from behind in a patched teal robe, looks over the vegetable field and the houses of the village">
+  <div>
+    <h2>Work on the factory begins on Monday</h2>
+    <p>It’s Japan, sometime in the 1980s, and you’re the one who fixes things in a small village. It’s a nice life, as long as nobody brings up how little you charge. Then a big company decides that this is exactly where its new factory should go, and sends a bulldozer, which breaks down on the way. So naturally you repair it for them.</p>
+    <p>That was yesterday. There’s only one road out of the village, and since they’re already coming down it, you’d better take something along to put in their way.</p>
+  </div>
 </section>
+
+<section class="yellow" id="traps"><div class="wrap">
+  <h2>Where would you like them to go?</h2>
+  <p class="say">You can carry four traps at a time and put them down wherever you like. So first you decide where people ought to end up, and then you knock them into whatever takes them there. None of this came from a shop, because it’s all made of things the village had lying about.</p>
+  <ul class="ways">
+    <li class="springboard"><img loading="lazy" src="media/springboard.webp" width="160" height="160" alt=""><b>Up</b><div><h3>Floor Spring</h3><p>These were the back springs of the old milk truck, and people go up on them far more willingly than the milk did.</p></div></li>
+    <li class="glove"><img loading="lazy" src="media/glove.webp" width="160" height="160" alt=""><b>Away</b><div><h3>Punching Glove</h3><p>It’s the folding arm from the barber’s mirror with a boxing glove from the youth club on the end, for anybody who comes too close.</p></div></li>
+    <li class="hookshot"><img loading="lazy" src="media/hookshot.webp" width="160" height="160" alt=""><b>Over here</b><div><h3>Hookshot</h3><p>This was the winch on Goro’s well, but the well ran dry, so now it fetches people instead.</p></div></li>
+    <li class="bomb"><img loading="lazy" src="media/bomb.webp" width="160" height="160" alt=""><b>Everywhere</b><div><h3>Bomb Bag</h3><p>Whatever was left over from the festival went into these fishing floats, and nobody wrote down how much that was.</p></div></li>
+    <li class="rope"><img loading="lazy" src="media/rope.webp" width="160" height="160" alt=""><b>Together</b><div><h3>Rope</h3><p>The tug-of-war rope from sports day ties people to each other, so when one of them leaves, the rest go too.</p></div></li>
+    <li class="oil"><img loading="lazy" src="media/oil.webp" width="160" height="160" alt=""><b>Past you</b><div><h3>Oil Jar</h3><p>People here save their old engine oil because you never know. It’s best kept away from fire, unless you have something in mind.</p></div></li>
+    <li class="drum"><img loading="lazy" src="media/drum.webp" width="160" height="160" alt=""><b>Back again</b><div><h3>Drum Wall</h3><p>The old festival drum has been patched with a tractor tube, and whoever flies into it comes straight back.</p></div></li>
+  </ul>
+</div></section>
 
 <section class="ink">
   <div class="wrap">
-    <h2>People go a long way</h2>
-    <p class="say">You slash in four directions, and people fly where you send them. What happens after that is up to the place.</p>
+    <h2>What happens next is up to the place</h2>
+    <p class="say">You can slash in four directions with a sword, a mallet or a spear, and people fly off whichever way you send them. After that it’s out of your hands, because there are nests out there, and seesaws, and quite a lot of sea.</p>
     <div class="reel">
-      <figure><video src="media/nest.mp4" poster="media/nest.webp" width="576" height="720" muted loop playsinline preload="none" aria-label="A man lands in a giant bird's nest, and the bird carries him off"></video><figcaption>He landed in the nest. The bird is home.</figcaption></figure>
-      <figure><video src="media/seesaw.mp4" poster="media/seesaw.webp" width="576" height="720" muted loop playsinline preload="none" aria-label="Four men on one end of a log seesaw fly up above the forest"></video><figcaption>Four men stood on one end of a seesaw.</figcaption></figure>
-      <figure><video src="media/quay.mp4" poster="media/quay.webp" width="576" height="720" muted loop playsinline preload="none" aria-label="A blow with a mallet sends a man across the quay and into the sea, where he swims"></video><figcaption>He can swim, so that's all right.</figcaption></figure>
+      <figure><video src="media/nest.mp4" poster="media/nest.webp" width="576" height="720" muted loop playsinline preload="none" aria-label="A man lands in a giant bird's nest, and the bird carries him off"></video><figcaption>He’s landed in the nest, and it turns out that the bird is home.</figcaption></figure>
+      <figure><video src="media/seesaw.mp4" poster="media/seesaw.webp" width="576" height="720" muted loop playsinline preload="none" aria-label="Four men on one end of a log seesaw fly up above the forest"></video><figcaption>All four of them stood on the same end of a seesaw, and it was the wrong one.</figcaption></figure>
+      <figure><video src="media/quay.mp4" poster="media/quay.webp" width="576" height="720" muted loop playsinline preload="none" aria-label="A blow with a mallet sends a man across the quay and into the sea, where he swims"></video><figcaption>It looks worse than it is, because he can swim.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="wrap">
-  <h2>One road out of the village</h2>
-  <p class="say">It leads through five places, and each one throws people about in its own way. The farther you go, the harder it gets. Then you go home, sell what you found, and get a little farther the next time.</p>
-  <div class="road">
-    <figure><img loading="lazy" src="media/forest.webp" width="1200" height="600" alt="A huge bear in a forest, rolling towards the hero"><figcaption><b>The cedar forest</b> The bear was asleep. It rolls over whoever is in the way.</figcaption></figure>
-    <figure><img loading="lazy" src="media/canyon.webp" width="1200" height="600" alt="A giant bird carries the hero back over the edge of a canyon"><figcaption><b>The canyon</b> If you go over the edge, somebody brings you back.</figcaption></figure>
-    <figure><img loading="lazy" src="media/market.webp" width="1200" height="600" alt="A fight in a covered shopping street, one man with a tuna and one upside down in the air"><figcaption><b>The shopping street</b> It runs downhill, and so does everything on wheels.</figcaption></figure>
-    <figure><img loading="lazy" src="media/harbour.webp" width="1200" height="600" alt="A giant carp spits the hero out onto the quay"><figcaption><b>The harbour</b> There are cranes to borrow, and a carp that isn't fussy.</figcaption></figure>
-    <figure class="wide"><img loading="lazy" src="media/castle.webp" width="1800" height="780" alt="The hero rides a dragon float through a square hung with paper lanterns"><figcaption><b>The castle city</b> The dragon is a parade float. It does breathe fire.</figcaption></figure>
+<section class="road" id="road" aria-label="The road">
+  <div class="stage" aria-hidden="true">
+      <video src="media/go-forest.mp4" poster="media/go-forest.webp" muted loop playsinline preload="none" aria-label="People fly through the air: the cedar forest"></video>
+      <video src="media/go-canyon.mp4" poster="media/go-canyon.webp" muted loop playsinline preload="none" aria-label="People fly through the air: the canyon"></video>
+      <video src="media/go-market.mp4" poster="media/go-market.webp" muted loop playsinline preload="none" aria-label="People fly through the air: the shopping street"></video>
+      <video src="media/go-harbour.mp4" poster="media/go-harbour.webp" muted loop playsinline preload="none" aria-label="People fly through the air: the harbour"></video>
+      <video src="media/go-castle.mp4" poster="media/go-castle.webp" muted loop playsinline preload="none" aria-label="People fly through the air: the castle city"></video>
+    <ol class="rail"><li></li><li></li><li></li><li></li><li></li></ol>
+  </div>
+  <div class="stops">
+      <article><h2>One road out of the village</h2><p>The farther you follow it, the tougher everybody gets. Sooner or later you’ll head home with a full bag, sell what you found, have your gear improved, and get a little farther the next time.</p></article>
+      <article><p class="at">1 of 5</p><h3>The cedar forest</h3><p>There’s a bear asleep in here, or there was until somebody landed on it. Now it rolls over anyone in its way, and it doesn’t ask whose side you’re on.</p></article>
+      <article><p class="at">2 of 5</p><h3>The canyon</h3><p>It’s a long way down, and most people find that out by falling. If it happens to you, a very large bird picks you up and puts you back on the edge.</p></article>
+      <article><p class="at">3 of 5</p><h3>The shopping street</h3><p>The whole street runs downhill, so anything on wheels will set off sooner or later, and it’s best to be standing behind it when it does.</p></article>
+      <article><p class="at">4 of 5</p><h3>The harbour</h3><p>You can borrow the cranes, and nobody will mind. Just keep an eye on the giant carp, which swallows people whole and then thinks better of it.</p></article>
+      <article><p class="at">5 of 5</p><h3>The castle city</h3><p>You arrive on festival night, when the whole city is out in the streets. The dragon in the parade is only a float, though somebody has gone and taught it to breathe fire.</p></article>
+  </div>
+</section>
+
+<section class="wrap finds" id="chest">
+  <div>
+    <h2>The best finds have a tag on them</h2>
+    <p class="say">A tag changes what a thing does. If your sword ties people together and your spring sets them on fire, one good slash can take care of a whole clearing, so half the fun is working out what goes with what. These all come from the game, and you’re welcome to go through a few chests.</p>
+    <p><button type="button" class="btn" id="open">Open a chest</button></p>
+  </div>
+  <div class="find" aria-live="polite">
+    <div class="box"><i class="lid"></i><i class="front"></i></div>
+    <img id="what" src="media/ricecooker.webp" width="160" height="160" alt="">
+    <div class="card" id="card"><p class="rank">Fine</p><h3>Rubber Rice Cooker</h3><p>45% of those who hit you bounce off</p></div>
   </div>
 </section>
 
 <section class="teal">
+  <img loading="lazy" src="media/pets.webp" width="1800" height="683" alt="A tanuki, a fox in its house, a daruma and a tin robot wait in a yard in the village">
   <div class="wrap two">
-    <img loading="lazy" src="media/spear.webp" width="1320" height="820" alt="The hero runs with two people on the end of his spear, and a tanuki with a small bundle watches">
-    <div>
-      <h2>Find it, wear it, sell it</h2>
-      <p>Swords, mallets and spears, each with a tag that changes what it does. A good tag on the sword and the right one on a trap can empty a clearing.</p>
-      <p>You can also wear a rice cooker on your head.</p>
-      <p>A tanuki, a cat or a fox comes along, and takes the loot to town so that you don't have to.</p>
-    </div>
+    <h2>Somebody has to carry all this</h2>
+    <p>A tanuki, a fox, a cat, a tin robot or a daruma will come along with you, whichever you like best. When the bag gets heavy, it takes what you don’t need back to town, so that you can stay out on the road a little longer. It won’t help you fight, but it does enjoy watching.</p>
   </div>
 </section>
 </main>
 
-<footer class="wrap">
-  <p><a class="btn" data-itch data-goatcounter-click="demo" hidden>Play the demo on itch.io</a><span data-noitch>A demo for Windows is on its way.</span></p>
-  <p>From the maker of <a href="https://playbokuto.com">Bokuto</a>.</p>
+<footer>
+  <div class="wrap">
+    <h2 data-noitch>A demo for Windows is on its way</h2>
+    <h2 data-itch-only hidden>You can play the forest right now</h2>
+    <p data-noitch>You’ll be able to play the whole cedar forest in it, bear included.</p>
+    <p><a class="btn" data-itch data-goatcounter-click="demo-end" hidden>Play the demo on itch.io</a></p>
+    <p>Katanapult comes from the maker of <a href="https://playbokuto.com">Bokuto</a>.</p>
+  </div>
 </footer>
-<script src="main.js"></script>
+<script type="module" src="main.js"></script>
 </body>
 </html>

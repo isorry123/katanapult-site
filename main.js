@@ -1,10 +1,11 @@
-// The page on itch.io. While this is empty, the page says that a demo is on its way and shows no button.
-const ITCH = '';
+// The page on itch.io. If this is empty, the page says that a demo is on its way and shows no buttons.
+const ITCH = 'https://isorry123.itch.io/katanapult';
 
 const $ = (q) => document.querySelector(q), all = (q) => [...document.querySelectorAll(q)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (ITCH) {
-  all('[data-itch]').forEach((a) => { a.href = ITCH; a.hidden = false; });
+  all('[data-itch]').forEach((a) => { a.href = ITCH; });
+  all('[data-buy]').forEach((a) => { a.href = ITCH + '/purchase'; });
   all('[data-noitch]').forEach((e) => { e.hidden = true; });
   all('[data-itch-only]').forEach((e) => { e.hidden = false; });
 }

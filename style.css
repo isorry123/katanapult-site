@@ -28,13 +28,18 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .title > p { margin-top: clamp(12px, 2vh, 22px); font: 400 clamp(17px, 1.6vw, 24px)/1.3 var(--sign); }
 .title .get { margin-top: clamp(12px, 2.4vh, 26px); } .title .btn { pointer-events: auto; font-size: clamp(17px, 1.4vw, 21px); padding: 15px 20px; }
 .title nav { margin-top: clamp(12px, 3vh, 34px); display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-.title nav > * { pointer-events: auto; font: 400 clamp(22px, 2.1vw, 32px)/1.2 var(--sign); text-decoration: none; padding: 5px 14px 5px 0; }
+.title nav > * { pointer-events: auto; font: 400 clamp(20px, min(2.1vw, 3.8vh), 32px)/1.2 var(--sign); text-decoration: none; padding: 5px 14px 5px 0; }
 .title > p, .title nav > * { color: var(--paper); -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; }
 .title nav > :hover, .title nav > :focus-visible { background: var(--red); color: var(--paper); box-shadow: -14px 0 0 var(--red); }
 .title .soon { font: 700 17px/1.4 "Zen Kaku Gothic New", sans-serif; }
 .score { position: absolute; right: var(--edge); top: clamp(24px, 5vh, 56px); background: var(--paper); border: 4px solid var(--ink); display: flex; pointer-events: none; }
 .score div { padding: 8px 18px 10px; width: 146px; white-space: nowrap; } .score div + div { border-left: 4px solid var(--ink); }
 .score dt { font-weight: 700; font-size: 15px; line-height: 1.3; } .score dd { font: 400 27px/1.1 var(--sign); font-variant-numeric: tabular-nums; }
+#sound { position: absolute; right: calc(var(--edge) + 316px); top: clamp(24px, 5vh, 56px); width: 56px; height: 56px; padding: 9px; background: var(--paper); border: 4px solid var(--ink); }
+#sound:hover, #sound[aria-pressed="true"] { background: var(--yellow); }
+#sound svg { display: block; width: 100%; } #sound .on, #sound .off { fill: none; stroke: currentColor; stroke-width: 3; }
+#sound[aria-pressed="false"] .on, #sound[aria-pressed="true"] .off, .picture #sound { display: none; }
+@media (min-width: 761px) and (max-width: 1100px) { #sound { right: var(--edge); margin-top: 88px; } .title h1 img { max-width: calc(100vw - 400px); } }
 .score .new { animation: news 1.4s; } @keyframes news { 0%, 70% { color: var(--red); } }
 .belt { position: absolute; left: 50%; bottom: clamp(16px, 3.4vh, 36px); transform: translateX(-50%); display: grid; justify-items: center; gap: 12px; pointer-events: none; }
 .belt > p { background: var(--ink); color: var(--paper); font-weight: 700; font-size: 16px; line-height: 1.3; padding: 7px 14px 8px; transition: opacity .4s; } .belt > p.done { opacity: 0; }
@@ -137,6 +142,7 @@ footer { background: var(--ink); color: var(--paper); } footer .btn { border-col
   .title .get { gap: 8px; } .title .btn { font-size: 16px; padding: 12px 13px; }
   .title nav > :hover { background: none; box-shadow: none; color: inherit; }
   .score { right: 14px; top: auto; bottom: 18px; flex-direction: column; } .score div { width: 106px; padding: 4px 11px 6px; } .score div + div { border-left: 0; border-top: 4px solid var(--ink); } .score dd { font-size: 21px; } .score dt { font-size: 14px; }
+  #sound { right: 14px; top: auto; bottom: 142px; width: 52px; height: 52px; }
   .belt { left: 14px; transform: none; bottom: 18px; justify-items: start; } .belt button { width: 70px; height: 70px; } .belt > div { gap: 7px; }
   .stops article > * { padding-inline: 18px; width: calc(100vw - 92px); } .rail { right: 18px; }
 }

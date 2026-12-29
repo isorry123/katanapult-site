@@ -14,7 +14,7 @@ if (ITCH) {
 const NAMES = ['spring', 'glove', 'hit', 'blast', 'put', 'fuse', 'splash', 'yelp', 'body', 'metal', 'wood', 'creak', 'flap', 'meow', 'chest', 'plain', 'fine', 'rare', 'legendary'];
 let air = null, loud = false; const noises = {}, lastAt = {};
 $('#sound').addEventListener('click', async () => {
-  loud = !loud; $('#sound').textContent = loud ? 'Sound: on' : 'Sound: off'; $('#sound').setAttribute('aria-pressed', loud);
+  loud = !loud; $('#sound').title = loud ? 'Sound is on' : 'Sound is off'; $('#sound').setAttribute('aria-pressed', loud);
   if (!loud) return;
   if (!air) {
     air = new AudioContext();
